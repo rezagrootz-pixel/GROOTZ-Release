@@ -2,6 +2,14 @@
 
 Signed builds of the GROOTZ VPN client for Android.
 
+## v1.6.41
+
+- Added a new motor **Kumo Free Nodes**: downloads free public servers (VLESS, Hysteria2, Trojan, VMess, Shadowsocks) from the Kumo public lists, tests them and selects the fastest one automatically.
+- Motors in this build: Tor, Psiphon, Psiphon CDN, Cloudflare WARP (MASQUE), Aether WARP, Kumo Free Nodes, Firefox VPN.
+- Signed with the 1.6.39+ key (`1FD037A2C231AB540E2E73E474A22DD390DC8636CD8D13907E4637716BB37543`), v1 + v2 + v3 signatures for MIUI / HyperOS and Samsung One UI.
+- versionName `1.6.41`, versionCode `64`, minSdk 24, targetSdk 36, compileSdk 37.
+- Assets: 5 APKs (`arm64-v8a`, `armeabi-v7a`, `universal`, `x86`, `x86_64`), `source.zip`, `SHA256SUMS`.
+
 ## v1.6.40
 
 - Fixed **Psiphon** and **Psiphon CDN**: moved to the current zedcore core with the real CDN protocols (`FRONTED-MEEK-CDN-OSSH`, `FRONTED-MEEK-CDN-HTTP-OSSH`, `FRONTED-MEEK-CDN-QUIC-OSSH`) and the matching server-list configuration.
