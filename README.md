@@ -2,6 +2,16 @@
 
 Signed builds of the GROOTZ VPN client for Android.
 
+## v1.6.40
+
+- Fixed **Psiphon** and **Psiphon CDN**: moved to the current zedcore core with the real CDN protocols (`FRONTED-MEEK-CDN-OSSH`, `FRONTED-MEEK-CDN-HTTP-OSSH`, `FRONTED-MEEK-CDN-QUIC-OSSH`) and the matching server-list configuration.
+- Fixed **Cloudflare WARP (MASQUE)**: WARP now runs on the open-source **Aether v2.5.0** core (MASQUE over HTTPS/3, automatic WARP account setup, gateway scan and data-plane check).
+- Added a new motor **Aether WARP**: MASQUE over HTTPS/2 with TLS fragmentation for strict Iranian carriers.
+- APKs carry v1 + v2 + v3 signatures for MIUI / HyperOS and Samsung One UI installers.
+- versionName `1.6.40`, versionCode `63`, minSdk 24, targetSdk 36, compileSdk 37.
+- Assets: 5 APKs (`arm64-v8a`, `armeabi-v7a`, `universal`, `x86`, `x86_64`), `source.zip`, `SHA256SUMS`.
+- Aether ships for `arm64-v8a`, `armeabi-v7a` and `x86_64`; on `x86` use Psiphon or Tor.
+
 ## v1.6.39
 
 - Signed with a new 4096-bit RSA release key (GROOTZ, SHA-256 `1FD037A2C231AB540E2E73E474A22DD390DC8636CD8D13907E4637716BB37543`).
@@ -10,3 +20,4 @@ Signed builds of the GROOTZ VPN client for Android.
 - Assets: 5 APKs (`arm64-v8a`, `armeabi-v7a`, `universal`, `x86`, `x86_64`), `source.zip`, `SHA256SUMS`.
 
 The signing key changed, so uninstall the old 1.6.38 build before installing this one.
+
