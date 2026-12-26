@@ -20,6 +20,15 @@ Signed builds of the GROOTZ VPN client for Android.
 - Assets: 5 APKs (`arm64-v8a`, `armeabi-v7a`, `universal`, `x86`, `x86_64`), `source.zip`, `SHA256SUMS`.
 - Aether ships for `arm64-v8a`, `armeabi-v7a` and `x86_64`; on `x86` use Psiphon or Tor.
 
+## v1.6.42
+
+- New motor **Argo VPN**: live VMess TLS servers from the Argo public, Falcon and bridge pools, fastest one selected.
+- New motor **دافودیل (Daffodil)**: Opera's free proxy (bundled Opera core, no account) with Auto / Europe / Americas / Asia exits.
+- **Psiphon** and **Psiphon CDN**: Fastly + Akamai fronting overrides, Chrome-83 TLS profile, AggressiveEstablishment and alternate DNS resolvers from the working Narcic client.
+- Daffodil runs on arm64-v8a and armeabi-v7a (all Android phones); the x86/x86_64 APKs do not include libopera.
+- Signed with the 1.6.39+ key (SHA-256 `1FD037A2C231AB540E2E73E474A22DD390DC8636CD8D13907E4637716BB37543`), v1 + v2 + v3 signatures.
+- versionName `1.6.42`, versionCode `65`. Assets: 5 APKs, `source.zip`, `SHA256SUMS`.
+
 ## v1.6.39
 
 - Signed with a new 4096-bit RSA release key (GROOTZ, SHA-256 `1FD037A2C231AB540E2E73E474A22DD390DC8636CD8D13907E4637716BB37543`).
