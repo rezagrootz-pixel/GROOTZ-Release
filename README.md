@@ -2,6 +2,15 @@
 
 Signed builds of the GROOTZ VPN client for Android.
 
+## v1.6.43
+
+- Fix: the **Add a route → Add a motor** sheet now scrolls. Before, the motor list was cut off at the screen edge, so the two new motors were hidden below the fold and could not be reached.
+- The **Argo VPN** and **دافودیل (Daffodil)** rows now sit right under Psiphon CDN, so they are visible without scrolling.
+- Motors in this build: Tor, Psiphon, Psiphon CDN, Argo VPN, دافودیل, Cloudflare WARP (MASQUE), Aether WARP, Kumo Free Nodes, Firefox VPN.
+- Daffodil runs on arm64-v8a and armeabi-v7a (all Android phones); the x86/x86_64 APKs do not include libopera.
+- Signed with the 1.6.39+ key (SHA-256 `1FD037A2C231AB540E2E73E474A22DD390DC8636CD8D13907E4637716BB37543`), v1 + v2 + v3 signatures.
+- versionName `1.6.43`, versionCode `66`. Assets: 5 APKs, `source.zip`, `SHA256SUMS`.
+
 ## v1.6.41
 
 - Added a new motor **Kumo Free Nodes**: downloads free public servers (VLESS, Hysteria2, Trojan, VMess, Shadowsocks) from the Kumo public lists, tests them and selects the fastest one automatically.
