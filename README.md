@@ -1,5 +1,11 @@
 # GROOTZ Release
 
+## v1.6.46
+
+- **Daffodil (دافودیل)** now connects on Irancell too: DoH/DoT bootstrap resolvers are forced for the SurfEasy core, and if the direct bootstrap fails within ~22 s the app automatically falls back to a Psiphon carrier and tunnels Daffodil through it.
+- **Cloudflare WARP** is Iran-friendly now: the WARP motor builds an H2 profile with TLS fragmentation (fragment 8-16, delay 2-10) and gfw obfuscation; `--fragment` is now passed whenever fragmentation is enabled (not only on H2).
+- `addWarpAuto` now prefers the H2/fragment/gfw profile first, with H3 as fallback.
+
 Signed builds of the GROOTZ VPN client for Android.
 
 ## v1.6.45
