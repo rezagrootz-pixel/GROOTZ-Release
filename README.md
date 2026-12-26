@@ -2,6 +2,19 @@
 
 Signed builds of the GROOTZ VPN client for Android.
 
+## v1.6.45
+
+- **Argo VPN** now puts only **one** server in the app: it tests every live Argo server for real, picks the **fastest (strongest)** one, and adds it as a single **Argo VPN** motor. The old `Argo VPN` group in Configs is removed, so Argo servers no longer fill the configs/import section.
+- **Argo VPN** discovery is stronger: live-first probe of 48 endpoints, and if none answers it walks the rest of the list instead of giving up.
+- **Tor fixed**: the circuit timeout was 10 seconds with learning off, so Tor killed its own circuits before bootstrap finished. It is now 120 seconds, the dormant timeout no longer stops Tor after 15 minutes, and guard/bootstrap delays are tuned.
+- **Tor bridges refreshed**: the bundled list now holds bridges that answered from an Iranian line plus freshly tested obfs4/webtunnel bridges. On every connect the app also fetches fresh bridges from Tor Project's own Moat API (the one Tor Browser uses for Iran) and community collectors, cached for 3 hours, so blocked/dead bridges are replaced automatically.
+- **Tor order/timeouts**: direct 20s, fresh obfs4 40s, fresh webtunnel 40s, snowflake 50s, meek 30s, vanilla 20s, obfs4 retry 35s.
+- Fixed the Tor-over-proxy startup conflict (`Socks5Proxy` together with a managed transport made Tor refuse to start).
+- Verified on Linux with the same Tor 0.4.9.18: config valid and bootstrap reached 100% in ~7 seconds with the bundled obfs4 bridges. The app UI and on-phone behavior were not tested here.
+- Signed with the 1.6.39+ key (SHA-256 `1FD037A2C231AB540E2E73E474A22DD390DC8636CD8D13907E4637716BB37543`), v1 + v2 + v3 signatures.
+- versionName `1.6.45`, versionCode `68`, minSdk 24, targetSdk 36, compileSdk 37.
+- Assets: 5 APKs (`arm64-v8a`, `armeabi-v7a`, `universal`, `x86`, `x86_64`), `source.zip`, `SHA256SUMS`.
+
 ## v1.6.44
 
 - Removed the motors that were added without being asked: **Aether WARP**, **Kumo Free Nodes** and **Firefox VPN**. Motors now: Tor, Psiphon, Psiphon CDN, Argo VPN, دافودیل, Cloudflare WARP (MASQUE).
