@@ -1,5 +1,13 @@
 # GROOTZ Release
 
+## v1.6.47
+
+- Reverted the Daffodil and Cloudflare WARP (Aether) motor changes introduced in v1.6.46 (DoH bootstrap, Psiphon carrier fallback, WARP H2/fragment/gfw profile, `addWarpAuto` reorder) back to the v1.6.45 behavior, which was reported to connect more reliably.
+- Other motors (Tor, Argo, Psiphon, Kumo, Firefox VPN) unchanged from v1.6.46.
+- Signed with the 1.6.39+ key (SHA-256 `1FD037A2C231AB540E2E73E474A22DD390DC8636CD8D13907E4637716BB37543`), v1 + v2 + v3 signatures.
+- versionName `1.6.47`, versionCode `70`, minSdk 24, targetSdk 36, compileSdk 37.
+- Assets: 5 APKs (`arm64-v8a`, `armeabi-v7a`, `universal`, `x86`, `x86_64`), `source.zip`, `SHA256SUMS`.
+
 ## v1.6.46
 
 - **Daffodil (دافودیل)** now connects on Irancell too: DoH/DoT bootstrap resolvers are forced for the SurfEasy core, and if the direct bootstrap fails within ~22 s the app automatically falls back to a Psiphon carrier and tunnels Daffodil through it.
@@ -74,4 +82,5 @@ Signed builds of the GROOTZ VPN client for Android.
 - Assets: 5 APKs (`arm64-v8a`, `armeabi-v7a`, `universal`, `x86`, `x86_64`), `source.zip`, `SHA256SUMS`.
 
 The signing key changed, so uninstall the old 1.6.38 build before installing this one.
+
 
