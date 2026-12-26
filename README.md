@@ -2,6 +2,15 @@
 
 Signed builds of the GROOTZ VPN client for Android.
 
+## v1.6.44
+
+- Removed the motors that were added without being asked: **Aether WARP**, **Kumo Free Nodes** and **Firefox VPN**. Motors now: Tor, Psiphon, Psiphon CDN, Argo VPN, دافودیل, Cloudflare WARP (MASQUE).
+- Removed the caption text under every motor row; each row now shows only the motor name.
+- Fixed **Argo VPN** add: the bundled Argo server list was refreshed with currently live endpoints, ordered live-first, and the probe now finishes in a few seconds (was up to ~70 s) with a retry. The generated VMess TLS/WebSocket config was tested live with Xray and passed traffic (HTTP 204).
+- Signed with the 1.6.39+ key (SHA-256 1FD037A2C231AB540E2E73E474A22DD390DC8636CD8D13907E4637716BB37543), v1 + v2 + v3 signatures.
+- versionName 1.6.44, versionCode 67, minSdk 24, targetSdk 36, compileSdk 37.
+- Assets: 5 APKs (arm64-v8a, armeabi-v7a, universal, x86, x86_64), source.zip, SHA256SUMS.
+
 ## v1.6.43
 
 - Fix: the **Add a route → Add a motor** sheet now scrolls. Before, the motor list was cut off at the screen edge, so the two new motors were hidden below the fold and could not be reached.
