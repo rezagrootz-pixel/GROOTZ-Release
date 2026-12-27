@@ -1,5 +1,19 @@
 # GROOTZ Release
 
+## GROOTZ v1.6.48
+
+- **Route details**: the Details button now opens a full config page with every field (protocol, transport, host, path, SNI, fingerprint, ALPN, keys, flow, DNS, usage and more). You can edit the name, domain/address and port and save it while all other settings stay unchanged.
+- **Theme & accent**: the client is dark by default now (System also follows night). The default accent color is the mint/turquoise color instead of blue.
+- **Sheets open on top**: all bottom sheets are full-screen dialogs now. The per-app picker, QR, details, route picker and every settings picker open above the current page and never hide behind it.
+- **Removed the What's new popup** that appeared on first launch / after updates.
+- **NPV password import**: password-protected NPV configs now show a password prompt as a dialog. A wrong password keeps the prompt open and shows the error instead of closing it.
+- **TCP ping in Routes**: route rows and the route menu now show TCP ping next to the real delay. Testing a route measures both, and results are shown as a TCP badge.
+- **IP Scanner in Settings**: new section with IP / CIDR / range / domain targets, quick Cloudflare ranges, port presets, timeout and parallel controls, live progress, stop, latency-sorted open results, copy and file export.
+- **New tools**: TCP ping tester, port checker, DNS-over-HTTPS lookup and CIDR calculator.
+- Signed with the 1.6.39+ key (SHA-256 1FD037A2C231AB540E2E73E474A22DD390DC8636CD8D13907E4637716BB37543), v1 + v2 + v3 signatures.
+- versionName 1.6.48, versionCode 71, minSdk 24, targetSdk 36, compileSdk 37.
+- Assets: 5 APKs (arm64-v8a, armeabi-v7a, universal, x86, x86_64), source.zip, SHA256SUMS.
+
 ## v1.6.47
 
 - Reverted the Daffodil and Cloudflare WARP (Aether) motor changes introduced in v1.6.46 (DoH bootstrap, Psiphon carrier fallback, WARP H2/fragment/gfw profile, `addWarpAuto` reorder) back to the v1.6.45 behavior, which was reported to connect more reliably.
