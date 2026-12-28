@@ -1,5 +1,16 @@
 # GROOTZ Release
 
+## GROOTZ v1.6.51
+
+- **Lion and Sun connect fix**: v1.6.50 pinned the MASQUE endpoint to one Cloudflare IP (162.159.198.2). On networks where that IP is blocked, HTTP/3 and HTTP/2 both failed (log: "both HTTP/3 and HTTP/2 connection attempts failed"). The motor now uses **automatic endpoint selection**, the same default as the official Usque app: the engine races Cloudflare's 162.159.198.x / 162.159.199.x endpoint pool over HTTP/3 and HTTP/2 and uses the first one that answers.
+- Engine sockets are now protected from the GROOTZ VPN and also pinned to the selected physical network (like the official client), so the MASQUE connection never loops back into the app's own tunnel.
+- The motor now reports the real physical network state (IPv4/IPv6 availability, DNS servers, network generation) to the engine and follows Wi-Fi / cellular changes.
+- Better error reporting: WARP registration errors are caught and shown, and the engine snapshot is written to the app log on failure.
+- Includes v1.6.50: the **Lion and Sun** motor with the custom Lion and Sun flag icon and the Usque v0.4.1 engine (`libusque_android.so`, MIT) for arm64-v8a, armeabi-v7a and x86_64.
+- Signed with the 1.6.39+ key (SHA-256 1FD037A2C231AB540E2E73E474A22DD390DC8636CD8D13907E4637716BB37543), v1 + v2 + v3 signatures.
+- versionName 1.6.51, versionCode 74, minSdk 24, targetSdk 36, compileSdk 37.
+- Assets: 5 APKs (arm64-v8a, armeabi-v7a, universal, x86, x86_64), source.zip, SHA256SUMS.
+
 ## GROOTZ v1.6.50
 
 - **New motor: Lion and Sun** — adds the Usque Rust MASQUE engine (Cloudflare WARP over HTTP/3 with automatic HTTP/2 fallback).
