@@ -1,5 +1,24 @@
 # GROOTZ Release
 
+## GROOTZ v1.6.50
+
+- **New motor: Lion and Sun** — adds the Usque Rust MASQUE engine (Cloudflare WARP over HTTP/3 with automatic HTTP/2 fallback).
+- **Premium engine features**: BBR congestion control, parallel MASQUE connections, automatic gateway selection, IPv4/IPv6 endpoints, endpoint pin verification, a free WARP consumer account with no user config, and network-change recovery.
+- **Custom Lion and Sun flag icon**: the tricolor flag with a golden lion and rising sun is painted in-app and shown in Add motor, the Motors list and the Home active route.
+- The engine runs as a local SOCKS5 proxy inside the GROOTZ VPN service; the tunnel bridge carries traffic with UDP support. On x86 the motor reports that the engine is unavailable.
+- **GROOTZ rename from v1.6.49**: the Daffodil motor is now named GROOTZ everywhere (Add motor, route names, engine label, messages); old profiles are renamed automatically on launch.
+- Signed with the 1.6.39+ key (SHA-256 1FD037A2C231AB540E2E73E474A22DD390DC8636CD8D13907E4637716BB37543), v1 + v2 + v3 signatures.
+- versionName 1.6.50, versionCode 73, minSdk 24, targetSdk 36, compileSdk 37.
+- Assets: 5 APKs (arm64-v8a, armeabi-v7a, universal, x86, x86_64), source.zip, SHA256SUMS.
+
+## GROOTZ v1.6.49
+
+- Renamed the Daffodil motor to **GROOTZ** everywhere in the app: the Add motor row, the route names (GROOTZ · Auto / Europe / Americas / Asia), the engine label and the messages.
+- Routes saved by older versions with the old Daffodil name are renamed to GROOTZ automatically on first launch.
+- Signed with the 1.6.39+ key (SHA-256 1FD037A2C231AB540E2E73E474A22DD390DC8636CD8D13907E4637716BB37543), v1 + v2 + v3 signatures.
+- versionName 1.6.49, versionCode 72, minSdk 24, targetSdk 36, compileSdk 37.
+- Assets: 5 APKs (arm64-v8a, armeabi-v7a, universal, x86, x86_64), source.zip, SHA256SUMS.
+
 ## GROOTZ v1.6.48
 
 - **Route details**: the Details button now opens a full config page with every field (protocol, transport, host, path, SNI, fingerprint, ALPN, keys, flow, DNS, usage and more). You can edit the name, domain/address and port and save it while all other settings stay unchanged.
