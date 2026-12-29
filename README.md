@@ -1,5 +1,16 @@
 # GROOTZ Release
 
+## GROOTZ v1.6.52
+
+- **New motor: Nebula** — runs the **Lantern Radiance 9.0.29** engine (`liblantern.so`, from the open-source Carbon client, https://github.com/sinamp00/Carbon, engine https://github.com/getlantern/radiance). Nebula fetches its own server list, picks the fastest free country by itself and connects with no account and no config. It has its own custom icon (a glowing star in a galaxy) and sits right under Lion and Sun in the motors list.
+  - Bundled for **arm64-v8a** phones (32-bit and x86 devices do not get this core; the motor shows a clear message there).
+  - If the Lantern core stops, it is started again automatically on the same port.
+  - The connection is confirmed with a real request through the engine before the tunnel is reported up.
+- **Lion and Sun icon fixed** — the hand-drawn lion is replaced by the real classic **Lion and Sun** emblem (golden lion holding the sword in front of the rising sun) on the green-white-red flag, drawn as sharp vectors at every size (public-domain historical artwork from Wikimedia Commons).
+- **Lion and Sun speed upgrade** — every profile (old and new) now runs with **BBRv3** congestion control and **4 parallel HTTP/3 connections** (MASQUE). Automatic endpoint selection from v1.6.51 is kept.
+- Signed with the 1.6.39+ key (SHA-256 1FD037A2C231AB540E2E73E474A22DD390DC8636CD8D13907E4637716BB37543), v1 + v2 + v3 signatures.
+- versionName 1.6.52, versionCode 75, minSdk 24, targetSdk 36, compileSdk 37.
+- Assets: 5 APKs (arm64-v8a, armeabi-v7a, universal, x86, x86_64), source.zip, SHA256SUMS.
 ## GROOTZ v1.6.51
 
 - **Lion and Sun connect fix**: v1.6.50 pinned the MASQUE endpoint to one Cloudflare IP (162.159.198.2). On networks where that IP is blocked, HTTP/3 and HTTP/2 both failed (log: "both HTTP/3 and HTTP/2 connection attempts failed"). The motor now uses **automatic endpoint selection**, the same default as the official Usque app: the engine races Cloudflare's 162.159.198.x / 162.159.199.x endpoint pool over HTTP/3 and HTTP/2 and uses the first one that answers.
