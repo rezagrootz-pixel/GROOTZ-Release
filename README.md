@@ -1,5 +1,14 @@
 # GROOTZ Release
 
+## GROOTZ v1.6.54
+
+- **Nebula (Lantern) start fixed** — the engine now starts with the same arguments as in Carbon (the extra `--fallback-auto` flag is removed), and the readiness check is a plain HTTP request over a raw SOCKS5 socket, like Carbon's. It no longer waits on TLS or local DNS, so Nebula connects as soon as Lantern serves traffic.
+- **Nebula stays connected** — a watchdog probes the engine every 60 seconds. If the process is alive but its server stops carrying traffic (3 failed checks), or the process exits, the engine starts again on the same port and the tunnel above it stays up.
+- **Faster start** — the readiness check repeats every 300 ms instead of 600 ms, and `TMPDIR` points to the engine data folder like Carbon.
+- Signed with the 1.6.39+ key (SHA-256 1FD037A2C231AB540E2E73E474A22DD390DC8636CD8D13907E4637716BB37543), v1 + v2 + v3 signatures.
+- versionName 1.6.54, versionCode 77, minSdk 24, targetSdk 36, compileSdk 37.
+- Assets: 5 APKs (arm64-v8a, armeabi-v7a, universal, x86, x86_64), source.zip, SHA256SUMS.
+
 ## GROOTZ v1.6.53
 
 - **Nebula fixed** — Lantern was connecting, but the app's own readiness check used a plain HTTP request and this app blocks cleartext HTTP, so a working engine was reported as failed. The check now uses HTTPS, and Nebula connects and comes up as soon as Lantern picks a working server.
