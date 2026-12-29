@@ -1,5 +1,15 @@
 # GROOTZ Release
 
+## GROOTZ v1.6.53
+
+- **Nebula fixed** — Lantern was connecting, but the app's own readiness check used a plain HTTP request and this app blocks cleartext HTTP, so a working engine was reported as failed. The check now uses HTTPS, and Nebula connects and comes up as soon as Lantern picks a working server.
+- **Lion and Sun speed fixed** — the Usque engine now runs in its own **tunnel mode** on the VPN interface (the same way the official Usque app runs on Android). The extra SOCKS proxy, Xray front and TUN bridge are no longer in the data path. Tunnel MTU is 1280 to match the engine.
+- **Lion and Sun profile now matches stock Usque**: automatic transport, automatic endpoint selection, **CUBIC** congestion control and **1 MASQUE connection** (instead of forcing 4 connections and BBRv3, which divided the receive window and cut speed on mobile networks).
+- Lion and Sun traffic counter in the notification/UI now uses device-wide byte counters so it shows real traffic in tunnel mode.
+- Signed with the 1.6.39+ key (SHA-256 1FD037A2C231AB540E2E73E474A22DD390DC8636CD8D13907E4637716BB37543), v1 + v2 + v3 signatures.
+- versionName 1.6.53, versionCode 76, minSdk 24, targetSdk 36, compileSdk 37.
+- Assets: 5 APKs (arm64-v8a, armeabi-v7a, universal, x86, x86_64), source.zip, SHA256SUMS.
+
 ## GROOTZ v1.6.52
 
 - **New motor: Nebula** — runs the **Lantern Radiance 9.0.29** engine (`liblantern.so`, from the open-source Carbon client, https://github.com/sinamp00/Carbon, engine https://github.com/getlantern/radiance). Nebula fetches its own server list, picks the fastest free country by itself and connects with no account and no config. It has its own custom icon (a glowing star in a galaxy) and sits right under Lion and Sun in the motors list.
