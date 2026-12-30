@@ -1,5 +1,15 @@
 # GROOTZ Release
 
+## GROOTZ v1.6.56
+
+- **New connect button** — the old NEXUS hero is removed. The connect button is now one big rounded power pad in the client accent colour (follows the accent colour chosen in Settings), with a bold power mark and the «اتصال» label. When connected the label becomes «قطع اتصال».
+- **Smooth rich animation** — a soft specular light drifts over the pad, a glossy diagonal sheen sweeps across it, the power glyph breathes and the pad scales softly when pressed.
+- **Live connected motion** — after connect: flowing aurora waves, rising sparks, pulse rings from the power mark, orbiting sparks around the glyph and two counter-running halos on the rim. While connecting, a white comet runs around the rim and the glyph.
+- **States in colour** — idle accent teal, connecting amber, connected brighter lime, error rose; a state chip under the label shows the state.
+- Signed with the 1.6.39+ key (SHA-256 1FD037A2C231AB540E2E73E474A22DD390DC8636CD8D13907E4637716BB37543), v1 + v2 + v3 signatures.
+- versionName 1.6.56, versionCode 79, minSdk 24, targetSdk 36, compileSdk 37.
+- Assets: 5 APKs (arm64-v8a, armeabi-v7a, universal, x86, x86_64), source.zip, SHA256SUMS.
+
 ## GROOTZ v1.6.55
 
 - **Nebula (Lantern) reliability fixed** — the engine now fetches and keeps each country's server list the same way Carbon does (parallel `--fetch-only` lists from several regions, servers ranked so the kinds that answer on Iranian networks come first, a list that worked is kept for 24 hours). Stale engine caches (`lantern.cache`, `nd_last_good.json`) are cleared on every start, so the engine no longer gets stuck on a dead server from an earlier run.
