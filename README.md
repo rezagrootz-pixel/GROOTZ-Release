@@ -1,5 +1,20 @@
 # GROOTZ Release
 
+## GROOTZ v1.6.57
+
+- **True black is ON by default** — the Appearance switch «True black» (سیاه مطلق) is now enabled out of the box, and it is turned on once for existing installs too. You can still turn it off in Settings → Appearance.
+- **New motor: SNI Spoof** — built from the method of https://github.com/rstagit/rstaspoof, with no root and no imported config. Add it from Routes → Add a route → Add motor → **SNI Spoof**, then connect.
+  - **TLS ClientHello fragmentation** — the engine reads the ClientHello, finds the SNI value and splits it exactly in the middle of the domain (also half split, 24-byte pieces and TLS-record split as fallbacks), then sends the pieces with a short gap so DPI never sees the blocked name in one packet.
+  - **Combined mode (fake SNI)** — a decoy ClientHello with a benign SNI (www.hcaptcha.com) is sent to the same server first, then the real hello goes out fragmented.
+  - **Smart clean Cloudflare edge** — for Cloudflare-fronted domains it starts with the rstaspoof clean edges (104.19.230.21, 104.18.38.202, …), scans Cloudflare ranges for the fastest edge (TCP + real TLS check) and remembers the best one; it keeps scanning in the background for a faster edge.
+  - **Fast failover** — every failed strategy falls through to the next one and the winning route for each domain is remembered, so later connections are quick.
+  - **DNS that works too** — DNS over TCP from the tunnel is answered with DNS-over-TLS through a fragmented ClientHello, with plain TCP DNS as fallback.
+  - **Runs on every ABI and carrier** — pure in-app engine (no native library, no root); the tunnel carries TCP and DNS through it.
+- All earlier fixes are included (accent-coloured animated connect button, Nebula reliability, Lantern country choice, plain tricolor LionSun flag).
+- Signed with the 1.6.39+ key (SHA-256 1FD037A2C231AB540E2E73E474A22DD390DC8636CD8D13907E4637716BB37543), v1 + v2 + v3 signatures.
+- versionName 1.6.57, versionCode 80, minSdk 24, targetSdk 36, compileSdk 37.
+- Assets: 5 APKs (arm64-v8a, armeabi-v7a, universal, x86, x86_64), source.zip, SHA256SUMS.
+
 ## GROOTZ v1.6.56
 
 - **New connect button** — the old NEXUS hero is removed. The connect button is now one big rounded power pad in the client accent colour (follows the accent colour chosen in Settings), with a bold power mark and the «اتصال» label. When connected the label becomes «قطع اتصال».
