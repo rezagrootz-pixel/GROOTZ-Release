@@ -1,5 +1,17 @@
 # GROOTZ Release
 
+## GROOTZ v1.6.55
+
+- **Nebula (Lantern) reliability fixed** — the engine now fetches and keeps each country's server list the same way Carbon does (parallel `--fetch-only` lists from several regions, servers ranked so the kinds that answer on Iranian networks come first, a list that worked is kept for 24 hours). Stale engine caches (`lantern.cache`, `nd_last_good.json`) are cleared on every start, so the engine no longer gets stuck on a dead server from an earlier run.
+- **Quick off/on fixed** — when the tunnel is turned off and on again right away, the app now waits for the old engine to exit and the SOCKS port to be free before it starts the new engine.
+- **Nebula stays alive** — the supervisor keeps starting the engine again on the same port when it exits or stops carrying traffic (with a back-off after repeated failures), and it does not count failures while the phone has no network at all.
+- **Nebula server choice** — long-press Nebula in Routes to open **Lantern servers**: Automatic (fastest) plus Germany, Netherlands, Sweden, Italy, United Kingdom, United States, Canada, Singapore, Japan and South Korea. A pinned country runs with `--country XX --fallback-auto`; if Lantern has no server for it right then, it falls back to automatic. Copy / QR / Share / TCP ping / Details are removed from the Nebula menu.
+- **New home screen** — the whole home page is redesigned around the **NEXUS** hologram core: layered rings, a lit core showing the active route emblem and live tunnel state; tap the core to connect or disconnect. The old Connect button, the Smart connect button and the AI button are removed from Home. Below it: live speed readouts, the selected route card, the session graph, the live route map, the exit readout and quick tiles.
+- **Lion and Sun flag is now the plain tricolour** — the lion and sun emblem is removed from the flag icon (Routes, Add motor and Home).
+- Signed with the 1.6.39+ key (SHA-256 1FD037A2C231AB540E2E73E474A22DD390DC8636CD8D13907E4637716BB37543), v1 + v2 + v3 signatures.
+- versionName 1.6.55, versionCode 78, minSdk 24, targetSdk 36, compileSdk 37.
+- Assets: 5 APKs (arm64-v8a, armeabi-v7a, universal, x86, x86_64), source.zip, SHA256SUMS.
+
 ## GROOTZ v1.6.54
 
 - **Nebula (Lantern) start fixed** — the engine now starts with the same arguments as in Carbon (the extra `--fallback-auto` flag is removed), and the readiness check is a plain HTTP request over a raw SOCKS5 socket, like Carbon's. It no longer waits on TLS or local DNS, so Nebula connects as soon as Lantern serves traffic.
