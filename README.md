@@ -1,5 +1,16 @@
 # GROOTZ Release
 
+## GROOTZ v1.6.59
+
+- **SNI Spoof motor speed upgrade** — the motor now races routes in parallel instead of trying them one by one: the next route starts after a short delay and the first route that gets an answer wins. A new site connects in a fraction of a second instead of waiting for every failed method in turn.
+- **Learns the best method** — the method that works on your carrier (SNI split, combined decoy, multi-fragment, TLS record fragment) is remembered and tried first for every new host.
+- **No waiting for the clean Cloudflare edge scan** — connections start right away with the known good edges (seeds and last good ones). A faster 24-thread scan (700 ms timeouts) refreshes the top 6 edges in the background, and dead edges are dropped automatically.
+- **Faster name lookup** — system DNS and DNS over HTTPS now run at the same time and the first clean answer is used (before: up to ~3.6 s per new host). The previous good IP is tried first. DNS over TCP is answered over a reused DNS-over-TLS connection instead of a new TLS handshake for every query.
+- **Smaller overhead** — shorter fragment gaps, 64 KB relay buffers, larger socket buffers, and plain-TCP requests are forwarded without a 4 s stall.
+- Signed with the same key as 1.6.58, so 1.6.59 installs over 1.6.58 without uninstalling. (If you are on 1.6.57 or older, uninstall once first — the key changed in 1.6.58.)
+- versionName 1.6.59, versionCode 82, minSdk 24, targetSdk 36, compileSdk 37.
+- Assets: 5 APKs (arm64-v8a, armeabi-v7a, universal, x86, x86_64), source.zip, SHA256SUMS.
+
 ## GROOTZ v1.6.58
 
 - **New signing key** — this build is signed with a new 4096-bit RSA release key (SHA-256 `DE0CFEE0F36EA4355529ABF3128B664577F7BC01CC95A5CB096CD4B7BF1CAB4E`), v1 + v2 + v3 signatures. Because the key changed, Android will not install 1.6.58 over 1.6.57 or older. First save your configs (Export all), uninstall the old GROOTZ, then install 1.6.58. Updates after 1.6.58 install normally over it as long as the same key is used.
