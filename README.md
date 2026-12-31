@@ -1,5 +1,12 @@
 # GROOTZ Release
 
+## GROOTZ v1.6.58
+
+- **New signing key** — this build is signed with a new 4096-bit RSA release key (SHA-256 `DE0CFEE0F36EA4355529ABF3128B664577F7BC01CC95A5CB096CD4B7BF1CAB4E`), v1 + v2 + v3 signatures. Because the key changed, Android will not install 1.6.58 over 1.6.57 or older. First save your configs (Export all), uninstall the old GROOTZ, then install 1.6.58. Updates after 1.6.58 install normally over it as long as the same key is used.
+- All features and fixes of 1.6.57 are included (True black on by default, SNI Spoof motor, and earlier fixes).
+- versionName 1.6.58, versionCode 81, minSdk 24, targetSdk 36, compileSdk 37.
+- Assets: 5 APKs (arm64-v8a, armeabi-v7a, universal, x86, x86_64), source.zip, SHA256SUMS.
+
 ## GROOTZ v1.6.57
 
 - **True black is ON by default** — the Appearance switch «True black» (سیاه مطلق) is now enabled out of the box, and it is turned on once for existing installs too. You can still turn it off in Settings → Appearance.
