@@ -1,5 +1,20 @@
 # GROOTZ Release
 
+## GROOTZ v1.6.65
+
+- **WhiteDNS resolver lists are now saved for real** — every IP list you paste, import, scan or save in Settings → WhiteDNS is stored on the device and offered as a named saved list. Tap any saved list to switch to it; delete it when you do not need it. Before this build the WhiteDNS settings were not written to the settings store at all, so lists disappeared after a restart.
+- **WhiteDNS speed fixed** — the old defaults were far slower than WhiteDNS 1.6.18 (upload duplication 15, download duplication 30, upload MTU capped at 64, download MTU 756). The defaults now match the real WhiteDNS Android client: duplication 3/7, upload MTU 40–140, download MTU 300–3000, resolver test parallelism 100, timeout 2.5 s. Existing installs with the old slow values are migrated once automatically.
+- **WhiteDNS settings bugs fixed** — HTTP proxy, traffic warm-up, keep-alive interval, auto-tune and HTTP proxy port are now written to the engine TOML (they were shown in the UI but never sent to the engine). Added Fast / Stable / Aggressive-speed profiles, and the Soar engine now receives the device DNS servers as bootstrap resolvers.
+- **WhiteDNS engine files** — same StormDNS / CottenDNS / Soar engines, unchanged protocol support, faster and more reliable TOML.
+- **SlipNet engine fixed** — SlipNet profiles store resolvers as `host:port:auth`; this format is now parsed correctly (it broke every imported profile with resolvers, so configs could not connect). Bare IPs, `ip:port`, IPv6, comma/semicolon/space lists are accepted, per-resolver authoritative flag is honored, and a fallback resolver list is used when a profile has no resolvers (this also fixes Slipstream profiles that failed with “at least one resolver is required”).
+- **SlipNet settings saved and extended** — SlipNet engine settings are now persisted (they were lost on restart too). New options: fallback resolver list, Slipstream congestion control and keep-alive interval, plus the existing DNSTT / VayDNS / Soar tuning options.
+- **SNI Spoof engine upgraded** — remembered route is now tried directly before any race (fast reconnect, much lower latency after the first connection), parallel race count and TCP keep-alive are configurable in the engine settings, larger socket buffers (256 KB) and 128 KB relay buffers, keep-alive on every relayed connection. National-internet mode keeps working with domestic decoys and clean edges.
+- **New motor (10th): Psiphon and Break** — Psiphon CDN combined with the SNI Spoof method. It uses decoy SNIs (www.hcaptcha.com, www.aparat.com, pypi.org, github.com, www.digikala.com, …), fronted CDN overrides for Fastly / Akamai / Cloudflare edges, aggressive establishment, and an automatic CDN IP scan pool (built-in Fastly, Akamai and Cloudflare edge IPs; empty IP field means the built-in pool is scanned). Long-press it for its own advanced settings: mode, region, SNI Break, aggressive mode, auto IP scan, CDN IPs, fronting SNIs, decoy SNIs, max scan IPs and live engine log.
+- **Stability** — WhiteDNS keep-alive/warm-up options are now effective, SNI Spoof keeps TCP connections alive, and settings for WhiteDNS and SlipNet survive app restarts.
+- Signed with the same key as 1.6.58 – 1.6.65, so it installs over them without uninstalling. (If you are on 1.6.57 or older, uninstall once first — the key changed in 1.6.58.)
+- versionName 1.6.65, versionCode 88, minSdk 24, targetSdk 36, compileSdk 37.
+- Assets: 5 APKs (arm64-v8a, armeabi-v7a, universal, x86, x86_64), source.zip, SHA256SUMS, SIGNING.txt, GROOTZ-release-key.keystore.
+
 ## GROOTZ v1.6.64
 
 - **SlipNet NoizDNS profiles now import and connect** — `sayedns` / `sayedns_ssh` links used to be rejected. NoizDNS is a DNSTT-compatible protocol (same server, same public key), so these profiles now import on the DNSTT engine and connect to the same server.
