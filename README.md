@@ -1,5 +1,16 @@
 # GROOTZ Release
 
+## GROOTZ v1.6.64
+
+- **SlipNet NoizDNS profiles now import and connect** — `sayedns` / `sayedns_ssh` links used to be rejected. NoizDNS is a DNSTT-compatible protocol (same server, same public key), so these profiles now import on the DNSTT engine and connect to the same server.
+- **SlipNet Slipstream profiles now import and connect** — `ss` / `slipstream` / `slipstream_ssh` links used to be rejected. A Slipstream engine (QUIC over DNS, the same native client that SlipNet uses) was added, with congestion control, keep-alive and SSH chaining. The library is included for arm64-v8a, armeabi-v7a and x86_64; on x86 (emulator) Slipstream reports that it is not available.
+- **SlipNet VLESS profiles now import** — `vless` links are converted into a normal VLESS profile (UUID, TLS, WebSocket path, Host, SNI, CDN IP and port) and run on the app's VLESS engine.
+- **Supported SlipNet link types now:** DNSTT, DNSTT + SSH, NoizDNS, NoizDNS + SSH, VayDNS, VayDNS + SSH, Slipstream, Slipstream + SSH, Soar, Soar + SSH, SSH and VLESS, for format versions 1 to 30. NaiveProxy, DOH, SOCKS5 and Tor links still show a clear error message.
+- **Clearer import errors** — when a link cannot be imported, the exact reason from the link is shown instead of a generic message.
+- Signed with the same key as 1.6.58 – 1.6.64, so it installs over them without uninstalling. (If you are on 1.6.57 or older, uninstall once first — the key changed in 1.6.58.)
+- versionName 1.6.64, versionCode 87, minSdk 24, targetSdk 36, compileSdk 37.
+- Assets: 5 APKs (arm64-v8a, armeabi-v7a, universal, x86, x86_64), source.zip, SHA256SUMS, SIGNING.txt, GROOTZ-release-key.keystore.
+
 ## GROOTZ v1.6.63
 
 - **WhiteDNS engines no longer get cut off during the resolver scan** — 1.6.62 stopped pre-filtering the 4785-resolver list, but the app still killed the engine after a fixed wait (300 seconds, or 90 seconds without log output). With the WhiteDNS default scan settings (`MTU_TEST_PARALLELISM_RESOLVERS = 100`, `MTU_TEST_TIMEOUT_RESOLVERS = 2.5`, `MTU_TEST_RETRIES_RESOLVERS = 3`), scanning all 4785 resolvers takes more than 5 minutes, so the engine was killed in the middle of `WD_PROGRESS phase=mtu` and the connection dropped. Now StormDNS / CottenDNS / Soar wait until the engine opens the SOCKS port, exits, or reports a real startup failure, exactly like WhiteDNS.
