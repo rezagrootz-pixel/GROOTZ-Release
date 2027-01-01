@@ -1,5 +1,16 @@
 # GROOTZ Release
 
+## GROOTZ v1.6.62
+
+- **WhiteDNS connection fixed** — GROOTZ no longer pre-filters the 4785-resolver WhiteDNS list down to 32 resolvers with its own quick probe before starting the engine. That filter dropped the resolvers that actually work in Iran, so the WhiteDNS engine found no valid resolver and could not connect, while WhiteDNS itself (which tests the full list with the settings parallelism, e.g. `MTU_TEST_PARALLELISM_RESOLVERS = 500`) connected. Now the full resolver list is handed to the StormDNS / CottenDNS / Soar engine exactly like WhiteDNS, and the engine does its own scan.
+- **WhiteDNS TOML now matches WhiteDNS 1.6.18 exactly** — the engine config no longer gets app-only keys that WhiteDNS does not write (`HTTP_PROXY_ENABLED`, `HTTP_PROXY_PORT`, `TRAFFIC_WARMUP_*`, `AUTO_TUNE_ENABLED`) and now includes the keys WhiteDNS does write (`LOG_SCAN_MAX_DAYS`, `LOG_SCAN_MAX_RESOLVERS`, `LOG_BASED_MTU_VERIFY`, `STATS_REPORT_INTERVAL_SECONDS`, `LOG_TO_FILE`, `LOG_DIR`). The global GROOTZ resolver override and fastest-DNS pool no longer replace the WhiteDNS resolver list. The engine also is no longer aborted early after three session-init retries, so it keeps retrying like WhiteDNS.
+- **WhiteDNS settings import is exact** — applying a pasted WhiteDNS `KEY = VALUE` block now starts from the WhiteDNS defaults and applies the block, like WhiteDNS does, instead of keeping old values for keys that are not in the block.
+- **WhiteDNS copy / share / QR keeps the original WhiteDNS link** — an imported `stormdns://`, `cottendns://` or `soar://` profile now exports the exact link it was imported from. Manually created profiles still build the real WhiteDNS profile link.
+- **SlipNet export now gives the original SlipNet config** — imported `slipnet://` profiles (DNSTT, VayDNS, Soar, SSH and the +SSH variants) keep the original `slipnet://` link, so Copy / Share / QR in مسیرها return the real SlipNet config again instead of GROOTZ's internal `zedsecure://` link. (Profiles imported before this version must be imported once again to store their original link.)
+- Signed with the same key as 1.6.58 – 1.6.61, so it installs over them without uninstalling. (If you are on 1.6.57 or older, uninstall once first — the key changed in 1.6.58.)
+- versionName 1.6.62, versionCode 85, minSdk 24, targetSdk 36, compileSdk 37.
+- Assets: 5 APKs (arm64-v8a, armeabi-v7a, universal, x86, x86_64), source.zip, SHA256SUMS, SIGNING.txt, GROOTZ-release-key.keystore.
+
 ## GROOTZ v1.6.61
 
 - **WhiteDNS: new tuned defaults** — the client settings now start from the best WhiteDNS values: upload duplication 15, download duplication 30, min/max upload MTU 64, min/max download MTU 756, MTU test timeout 0.7 s, MTU resolver parallelism 500, MTU log parallelism 32, RX/TX workers 4, tunnel workers 4, auto tune off, HTTP proxy enabled on port 10887, log level WARN. They are written to the engine TOML exactly like WhiteDNS.
