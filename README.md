@@ -1,5 +1,16 @@
 # GROOTZ Release
 
+## GROOTZ v1.6.60
+
+- **WhiteDNS: imported stormdns:// and cottendns:// profiles now connect** — links without a resolver list failed with "no usable resolvers". The client now uses the bundled WhiteDNS default resolver list (4785 resolvers), then the resolver list from the settings screen, then the profile's own list, in the same order as WhiteDNS. Large resolver lists are screened faster (192 parallel probes, 700 ms timeout) and the fastest 32 go to the engine's MTU scan.
+- **WhiteDNS: Soar engine added** — `soar://` profiles and Soar links now connect through the bundled WhiteDNS Soar engine (`libsoar_client.so`, built from the WhiteDNS 1.6.18 Soar engine v0.2.6, all 4 ABIs): IR resolver lists, resolver discovery, TCP/53 paths and every Soar option (transport, discovery, country, want, concurrency, pace, max inflight, path window, streams, QNAME, answer size, idle and dial timeout) are in Settings → WhiteDNS.
+- **SNI Spoof: national internet (net melli) mode** — new switches in the SNI Spoof engine panel: national mode (domestic decoy SNIs such as aparat, digikala, snapp, cafebazaar, shaparak, bmi; readiness and edge scan use domestic-friendly targets), custom clean IP list, force clean IPs (connect to your clean IPs even when the target is not on Cloudflare), and adjustable race stagger and max attempts. The decoy ClientHello now rotates through your decoy SNI list.
+- **SNI Spoof route sheet rebuilt** — long-pressing the SNI Spoof engine no longer shows config actions (Share, Copy, QR, Details). It now shows engine controls: strategy (Auto / Fragment / Combined), national mode, force clean IPs, fake SNI, extra decoy SNIs, clean IPs, race settings, Save, Remove, live traffic, and the last engine log lines (winning route and method).
+- **SlipNet engine and link import** — the client now imports SlipNet profile links (`slipnet://`, format versions 1 to 30) and connects them with the bundled engines: DNSTT, DNSTT + SSH, VayDNS, VayDNS + SSH, Soar, Soar + SSH and SSH. Settings → SlipNet has the importer (paste or file) and the engine defaults (DNS transport, resolver mode, auto tune, authoritative, DNS through SSH, round-robin spread, payload size, VayDNS record type, QNAME length, rate, idle, keepalive, UDP timeout, labels, client ID size). NoizDNS, Slipstream, NaiveProxy and VLESS `slipnet://` links are not supported yet and show a clear message.
+- Signed with the same key as 1.6.58 and 1.6.59, so it installs over them without uninstalling. (If you are on 1.6.57 or older, uninstall once first — the key changed in 1.6.58.)
+- versionName 1.6.60, versionCode 83, minSdk 24, targetSdk 36, compileSdk 37.
+- Assets: 5 APKs (arm64-v8a, armeabi-v7a, universal, x86, x86_64), source.zip, SHA256SUMS, SIGNING.txt, GROOTZ-release-key.keystore.
+
 ## GROOTZ v1.6.59
 
 - **SNI Spoof motor speed upgrade** — the motor now races routes in parallel instead of trying them one by one: the next route starts after a short delay and the first route that gets an answer wins. A new site connects in a fraction of a second instead of waiting for every failed method in turn.
