@@ -1,5 +1,14 @@
 # GROOTZ Release
 
+## GROOTZ v1.6.63
+
+- **WhiteDNS engines no longer get cut off during the resolver scan** — 1.6.62 stopped pre-filtering the 4785-resolver list, but the app still killed the engine after a fixed wait (300 seconds, or 90 seconds without log output). With the WhiteDNS default scan settings (`MTU_TEST_PARALLELISM_RESOLVERS = 100`, `MTU_TEST_TIMEOUT_RESOLVERS = 2.5`, `MTU_TEST_RETRIES_RESOLVERS = 3`), scanning all 4785 resolvers takes more than 5 minutes, so the engine was killed in the middle of `WD_PROGRESS phase=mtu` and the connection dropped. Now StormDNS / CottenDNS / Soar wait until the engine opens the SOCKS port, exits, or reports a real startup failure, exactly like WhiteDNS.
+- **Real WhiteDNS startup failures are detected again** — the app now recognizes the same fatal messages as WhiteDNS (`No valid connections found after MTU testing`, `MTU tests failed: no valid connections`, `no valid connections after MTU testing`, `SOAR_ERROR:`) and stops with the actual reason instead of waiting forever.
+- **No more false disconnects after connecting** — for WhiteDNS engines the app now checks that the engine process is alive (like WhiteDNS), instead of probing the SOCKS port every few seconds. A single busy port probe could mark the tunnel dead and disconnect it.
+- Signed with the same key as 1.6.58 – 1.6.62, so it installs over them without uninstalling. (If you are on 1.6.57 or older, uninstall once first — the key changed in 1.6.58.)
+- versionName 1.6.63, versionCode 86, minSdk 24, targetSdk 36, compileSdk 37.
+- Assets: 5 APKs (arm64-v8a, armeabi-v7a, universal, x86, x86_64), source.zip, SHA256SUMS, SIGNING.txt, GROOTZ-release-key.keystore.
+
 ## GROOTZ v1.6.62
 
 - **WhiteDNS connection fixed** — GROOTZ no longer pre-filters the 4785-resolver WhiteDNS list down to 32 resolvers with its own quick probe before starting the engine. That filter dropped the resolvers that actually work in Iran, so the WhiteDNS engine found no valid resolver and could not connect, while WhiteDNS itself (which tests the full list with the settings parallelism, e.g. `MTU_TEST_PARALLELISM_RESOLVERS = 500`) connected. Now the full resolver list is handed to the StormDNS / CottenDNS / Soar engine exactly like WhiteDNS, and the engine does its own scan.
