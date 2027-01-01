@@ -1,5 +1,17 @@
 # GROOTZ Release
 
+## GROOTZ v1.6.61
+
+- **WhiteDNS: new tuned defaults** — the client settings now start from the best WhiteDNS values: upload duplication 15, download duplication 30, min/max upload MTU 64, min/max download MTU 756, MTU test timeout 0.7 s, MTU resolver parallelism 500, MTU log parallelism 32, RX/TX workers 4, tunnel workers 4, auto tune off, HTTP proxy enabled on port 10887, log level WARN. They are written to the engine TOML exactly like WhiteDNS.
+- **WhiteDNS: import a ready-made settings block** — new section in Settings → WhiteDNS (`ایمپورت تنظیمات آمادهٔ وایت‌دی‌ان‌اس`). Paste any WhiteDNS `KEY = VALUE` settings block (such as `LISTEN_PORT = 10886`, `UPLOAD_PACKET_DUPLICATION_COUNT = 15`, `MTU_TEST_PARALLELISM_RESOLVERS = 500`) and it is applied to all client settings. There is also a "Copy current" button that copies your current settings in the same format.
+- **WhiteDNS: build a profile from domain and key** — new section in Settings → WhiteDNS (`ساخت پروفایل وایت‌دی‌ان‌اس با دامنه و کلید`), like a WhiteDNS custom server: profile name, domain, encryption key, engine (StormDNS / CottenDNS / Soar) and encryption method. The profile is added to routes and connects with the WhiteDNS engine.
+- **WhiteDNS copy, share and QR now copy the real WhiteDNS config** — before, Copy / Share / QR produced an internal link that WhiteDNS could not import. Now they produce the exact WhiteDNS profile link (`stormdns://`, `cottendns://`, `soar://` or `masterdns://` with the `whitedns.profile` JSON payload), the same format WhiteDNS imports and exports.
+- **SlipNet import works from the routes tab too** — pasting or sharing a `slipnet://` link in مسیرها → افزودن now imports it like the SlipNet section (DNSTT, DNSTT + SSH, VayDNS, VayDNS + SSH, Soar, Soar + SSH, SSH), one or many links, and uses your SlipNet engine defaults from Settings.
+- **SNI Spoof engine panel fixed** — tapping Auto / Fragment / Combined, National internet and Force clean IPs now selects the chip at once and saves it to the profile (before, the panel kept the old snapshot and did not change).
+- Signed with the same key as 1.6.58, 1.6.59 and 1.6.60, so it installs over them without uninstalling. (If you are on 1.6.57 or older, uninstall once first — the key changed in 1.6.58.)
+- versionName 1.6.61, versionCode 84, minSdk 24, targetSdk 36, compileSdk 37.
+- Assets: 5 APKs (arm64-v8a, armeabi-v7a, universal, x86, x86_64), source.zip, SHA256SUMS, SIGNING.txt, GROOTZ-release-key.keystore.
+
 ## GROOTZ v1.6.60
 
 - **WhiteDNS: imported stormdns:// and cottendns:// profiles now connect** — links without a resolver list failed with "no usable resolvers". The client now uses the bundled WhiteDNS default resolver list (4785 resolvers), then the resolver list from the settings screen, then the profile's own list, in the same order as WhiteDNS. Large resolver lists are screened faster (192 parallel probes, 700 ms timeout) and the fastest 32 go to the engine's MTU scan.
